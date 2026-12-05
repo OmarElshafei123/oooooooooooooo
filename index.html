@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practice Login UI</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f0f2f5;
+    }
+    .login-card {
+      background: #ffffff;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: 1.5rem;
+      text-align: center;
+      color: #1c1e21;
+    }
+    input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #ccd0d5;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    input:focus {
+      outline: none;
+      border-color: #1877f2;
+    }
+    .btn-primary {
+      padding: 0.75rem;
+      background: #1877f2;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: #166fe5;
+    }
+    .status-msg {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    .helper-links,
+    .signup-prompt {
+      text-align: center;
+      font-size: 0.9rem;
+      margin: 0;
+    }
+    a,
+    .link-btn {
+      color: #1877f2;
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: inherit;
+      padding: 0;
+      font-weight: 600;
+    }
+    a:hover,
+    .link-btn:hover {
+      text-decoration: underline;
+    }
+    .divider {
+      border: none;
+      border-top: 1px solid #dadde1;
+      margin: 0.25rem 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="login-wrapper">
+    <form id="auth-form" class="login-card">
+      <h1 id="form-title">Log in to Your App</h1>
+
+      <input id="username" type="text" placeholder="Username or Email" required />
+
+      <div id="email-wrapper" style="display: none;">
+        <input id="email" type="email" placeholder="Email" />
+      </div>
+
+      <input id="password" type="password" placeholder="Password" required />
+
+      <button type="submit" id="submit-btn" class="btn-primary">Log In</button>
+
+      <p id="status-msg" class="status-msg"></p>
+
+      <div class="helper-links">
+        <a href="#">Forgot Password or Username?</a>
+      </div>
+
+      <hr class="divider" />
+
+      <p class="signup-prompt">
+        <span id="toggle-text">Don't have an account?</span>
+        <button type="button" id="toggle-btn" class="link-btn">Sign Up</button>
+      </p>
+    </form>
+  </main>
+
+  <script>
+    const API_KEY = "AIzaSyCeNbEahYZPIYIx2T_r5dmZUE7gJcBvQtc";
+    const FIRESTORE_BASE = atob("aHR0cHM6Ly9maXJlc3RvcmUuZ29vZ2xlYXBpcy5jb20vdjEvcHJvamVjdHMvZmFrZS13ZWJzaXRlLTYyMDI3L2RhdGFiYXNlcy8oZGVmYXVsdCkvZG9jdW1lbnRz");
+    const AUTH_BASE = atob("aHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vdjE=");
+
+    let isSignUp = false;
+
+    const authForm = document.getElementById("auth-form");
+    const formTitle = document.getElementById("form-title");
+    const usernameInput = document.getElementById("username");
+    const emailWrapper = document.getElementById("email-wrapper");
+    const emailInput = document.getElementById("email");
+    const passwordInput = document.getElementById("password");
+    const submitBtn = document.getElementById("submit-btn");
+    const toggleText = document.getElementById("toggle-text");
+    const toggleBtn = document.getElementById("toggle-btn");
+    const statusMsg = document.getElementById("status-msg");
+
+    toggleBtn.addEventListener("click", () => {
+      isSignUp = !isSignUp;
+      statusMsg.textContent = "";
+
+      if (isSignUp) {
+        formTitle.textContent = "Create an Account";
+        usernameInput.placeholder = "Choose a Username";
+        emailWrapper.style.display = "block";
+        emailInput.required = true;
+        submitBtn.textContent = "Sign Up";
+        toggleText.textContent = "Already have an account?";
+        toggleBtn.textContent = "Log In";
+      } else {
+        formTitle.textContent = "Log in to Your App";
+        usernameInput.placeholder = "Username or Email";
+        emailWrapper.style.display = "none";
+        emailInput.required = false;
+        submitBtn.textContent = "Log In";
+        toggleText.textContent = "Don't have an account?";
+        toggleBtn.textContent = "Sign Up";
+      }
+    });
+
+    async function saveUsernameToFirestore(username, email, uid, idToken) {
+      const url = FIRESTORE_BASE + "/usernames?documentId=" + encodeURIComponent(username);
+      const res = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + idToken
+        },
+        body: JSON.stringify({
+          fields: {
+            email: { stringValue: email },
+            uid: { stringValue: uid }
+          }
+        })
+      });
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.error ? err.error.message : "Failed to save username");
+      }
+    }
+
+    async function getEmailFromUsername(username) {
+      const url = FIRESTORE_BASE + "/usernames/" + encodeURIComponent(username);
+      const res = await fetch(url);
+      if (res.status === 404) return null;
+      if (!res.ok) throw new Error("Could not look up username");
+      const data = await res.json();
+      return data.fields && data.fields.email ? data.fields.email.stringValue : null;
+    }
+
+    authForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusMsg.style.color = "#1c1e21";
+      statusMsg.textContent = "Connecting to Firebase...";
+
+      const usernameOrEmail = usernameInput.value.trim();
+      const password = passwordInput.value;
+
+      try {
+        if (isSignUp) {
+          const username = usernameOrEmail.toLowerCase();
+          const email = emailInput.value.trim();
+
+          const existingEmail = await getEmailFromUsername(username);
+          if (existingEmail) {
+            statusMsg.style.color = "#d93025";
+            statusMsg.textContent = "That username is already taken!";
+            return;
+          }
+
+          const signUpRes = await fetch(AUTH_BASE + "/accounts:signUp?key=" + API_KEY, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: email, password: password, returnSecureToken: true })
+          });
+          const signUpData = await signUpRes.json();
+          if (!signUpRes.ok) {
+            throw new Error(signUpData.error ? signUpData.error.message : "Sign up failed");
+          }
+
+          await fetch(AUTH_BASE + "/accounts:update?key=" + API_KEY, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ idToken: signUpData.idToken, displayName: username })
+          });
+
+          await saveUsernameToFirestore(username, email, signUpData.localId, signUpData.idToken);
+
+          statusMsg.style.color = "#188038";
+          statusMsg.textContent = "Account created! Welcome, " + username;
+
+        } else {
+          let loginEmail = usernameOrEmail;
+
+          if (!usernameOrEmail.includes("@")) {
+            const foundEmail = await getEmailFromUsername(usernameOrEmail.toLowerCase());
+            if (!foundEmail) {
+              statusMsg.style.color = "#d93025";
+              statusMsg.textContent = "Username not found!";
+              return;
+            }
+            loginEmail = foundEmail;
+          }
+
+          const signInRes = await fetch(AUTH_BASE + "/accounts:signInWithPassword?key=" + API_KEY, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email: loginEmail, password: password, returnSecureToken: true })
+          });
+          const signInData = await signInRes.json();
+          if (!signInRes.ok) {
+            throw new Error(signInData.error ? signInData.error.message : "Login failed");
+          }
+
+          statusMsg.style.color = "#188038";
+          statusMsg.textContent = "Success! Logged in as: " + (signInData.displayName || loginEmail);
+        }
+      } catch (error) {
+        statusMsg.style.color = "#d93025";
+        statusMsg.textContent = "Error: " + error.message;
+      }
+    });
+  </script>
+</body>
+</html>
