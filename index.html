@@ -36,15 +36,18 @@
       color: #1c1e21;
     }
     input,
-    textarea {
+    textarea,
+    select {
       width: 100%;
       padding: 0.75rem;
       border: 1px solid #ccd0d5;
       border-radius: 8px;
       font-size: 1rem;
+      background: #ffffff;
     }
     input:focus,
-    textarea:focus {
+    textarea:focus,
+    select:focus {
       outline: none;
       border-color: #1877f2;
     }
@@ -82,6 +85,7 @@
       font-size: 0.9rem;
       font-weight: 600;
       text-align: center;
+      word-break: break-word;
     }
     .helper-links,
     .signup-prompt {
@@ -116,13 +120,23 @@
     <form id="auth-form" class="login-card">
       <h1 id="form-title">Log in to Your App</h1>
 
+      <!-- Recovery Mode Selector (Visible only in Forgot mode) -->
+      <div id="recovery-wrapper" style="display: none;">
+        <select id="recovery-type">
+          <option value="password">Reset Password (via Email or Username)</option>
+          <option value="username">Find My Username (via Email)</option>
+        </select>
+      </div>
+
       <input id="username" type="text" placeholder="Username or Email" required />
 
       <div id="email-wrapper" style="display: none;">
         <input id="email" type="email" placeholder="Email" />
       </div>
 
-      <input id="password" type="password" placeholder="Password" required />
+      <div id="password-wrapper">
+        <input id="password" type="password" placeholder="Password" required />
+      </div>
 
       <!-- Additional Information Section (Visible on Sign Up) -->
       <div id="extra-info-wrapper" class="extra-section">
@@ -137,7 +151,7 @@
       <p id="status-msg" class="status-msg"></p>
 
       <div class="helper-links">
-        <a href="#">Forgot Password or Username?</a>
+        <button type="button" id="forgot-btn" class="link-btn">Forgot Password or Username?</button>
       </div>
 
       <hr class="divider" />
@@ -154,13 +168,17 @@
     const FIRESTORE_BASE = atob("aHR0cHM6Ly9maXJlc3RvcmUuZ29vZ2xlYXBpcy5jb20vdjEvcHJvamVjdHMvZmFrZS13ZWJzaXRlLTYyMDI3L2RhdGFiYXNlcy8oZGVmYXVsdCkvZG9jdW1lbnRz");
     const AUTH_BASE = atob("aHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vdjE=");
 
-    let isSignUp = false;
+    // Modes: "login" | "signup" | "forgot"
+    let mode = "login";
 
     const authForm = document.getElementById("auth-form");
     const formTitle = document.getElementById("form-title");
+    const recoveryWrapper = document.getElementById("recovery-wrapper");
+    const recoveryType = document.getElementById("recovery-type");
     const usernameInput = document.getElementById("username");
     const emailWrapper = document.getElementById("email-wrapper");
     const emailInput = document.getElementById("email");
+    const passwordWrapper = document.getElementById("password-wrapper");
     const passwordInput = document.getElementById("password");
 
     const extraInfoWrapper = document.getElementById("extra-info-wrapper");
@@ -169,33 +187,79 @@
     const bioInput = document.getElementById("bio");
 
     const submitBtn = document.getElementById("submit-btn");
+    const forgotBtn = document.getElementById("forgot-btn");
     const toggleText = document.getElementById("toggle-text");
     const toggleBtn = document.getElementById("toggle-btn");
     const statusMsg = document.getElementById("status-msg");
 
-    toggleBtn.addEventListener("click", () => {
-      isSignUp = !isSignUp;
+    function updateFormUI() {
       statusMsg.textContent = "";
 
-      if (isSignUp) {
+      if (mode === "signup") {
         formTitle.textContent = "Create an Account";
+        recoveryWrapper.style.display = "none";
+        usernameInput.type = "text";
         usernameInput.placeholder = "Choose a Username";
         emailWrapper.style.display = "block";
         emailInput.required = true;
+        passwordWrapper.style.display = "block";
+        passwordInput.required = true;
         extraInfoWrapper.style.display = "flex";
         submitBtn.textContent = "Sign Up";
+        forgotBtn.style.display = "none";
         toggleText.textContent = "Already have an account?";
         toggleBtn.textContent = "Log In";
+      } else if (mode === "forgot") {
+        formTitle.textContent = "Account Recovery";
+        recoveryWrapper.style.display = "block";
+        emailWrapper.style.display = "none";
+        emailInput.required = false;
+        passwordWrapper.style.display = "none";
+        passwordInput.required = false;
+        extraInfoWrapper.style.display = "none";
+        forgotBtn.style.display = "none";
+        toggleText.textContent = "Remembered your details?";
+        toggleBtn.textContent = "Back to Log In";
+
+        if (recoveryType.value === "password") {
+          usernameInput.type = "text";
+          usernameInput.placeholder = "Enter your Username or Email";
+          submitBtn.textContent = "Send Reset Email";
+        } else {
+          usernameInput.type = "email";
+          usernameInput.placeholder = "Enter your Account Email";
+          submitBtn.textContent = "Find Username";
+        }
       } else {
         formTitle.textContent = "Log in to Your App";
+        recoveryWrapper.style.display = "none";
+        usernameInput.type = "text";
         usernameInput.placeholder = "Username or Email";
         emailWrapper.style.display = "none";
         emailInput.required = false;
+        passwordWrapper.style.display = "block";
+        passwordInput.required = true;
         extraInfoWrapper.style.display = "none";
         submitBtn.textContent = "Log In";
+        forgotBtn.style.display = "inline";
         toggleText.textContent = "Don't have an account?";
         toggleBtn.textContent = "Sign Up";
       }
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      mode = mode === "login" ? "signup" : "login";
+      updateFormUI();
+    });
+
+    forgotBtn.addEventListener("click", () => {
+      mode = "forgot";
+      updateFormUI();
+    });
+
+    recoveryType.addEventListener("change", () => {
+      usernameInput.value = "";
+      updateFormUI();
     });
 
     async function saveUsernameToFirestore(username, email, uid, idToken, extraInfo) {
@@ -231,6 +295,31 @@
       return data.fields && data.fields.email ? data.fields.email.stringValue : null;
     }
 
+    async function getUsernameFromEmail(email) {
+      const res = await fetch(FIRESTORE_BASE + ":runQuery", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          structuredQuery: {
+            from: [{ collectionId: "usernames" }],
+            where: {
+              fieldFilter: {
+                field: { fieldPath: "email" },
+                op: "EQUAL",
+                value: { stringValue: email }
+              }
+            },
+            limit: 1
+          }
+        })
+      });
+      if (!res.ok) throw new Error("Could not look up email");
+      const results = await res.json();
+      const match = results.find(item => item.document);
+      if (!match) return null;
+      return match.document.name.split("/").pop();
+    }
+
     authForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       statusMsg.style.color = "#1c1e21";
@@ -240,7 +329,7 @@
       const password = passwordInput.value;
 
       try {
-        if (isSignUp) {
+        if (mode === "signup") {
           const username = usernameOrEmail.toLowerCase();
           const email = emailInput.value.trim();
           const extraInfo = {
@@ -276,6 +365,48 @@
 
           statusMsg.style.color = "#188038";
           statusMsg.textContent = "Account created! Welcome, " + (extraInfo.fullName || username);
+
+        } else if (mode === "forgot") {
+          if (recoveryType.value === "password") {
+            let targetEmail = usernameOrEmail;
+
+            if (!usernameOrEmail.includes("@")) {
+              const foundEmail = await getEmailFromUsername(usernameOrEmail.toLowerCase());
+              if (!foundEmail) {
+                statusMsg.style.color = "#d93025";
+                statusMsg.textContent = "No account found with that username!";
+                return;
+              }
+              targetEmail = foundEmail;
+            }
+
+            const resetRes = await fetch(AUTH_BASE + "/accounts:sendOobCode?key=" + API_KEY, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                requestType: "PASSWORD_RESET",
+                email: targetEmail
+              })
+            });
+            const resetData = await resetRes.json();
+            if (!resetRes.ok) {
+              throw new Error(resetData.error ? resetData.error.message : "Could not send reset email");
+            }
+
+            statusMsg.style.color = "#188038";
+            statusMsg.textContent = "Password reset link sent to " + targetEmail + " (check spam if not in inbox).";
+
+          } else {
+            const foundUsername = await getUsernameFromEmail(usernameOrEmail);
+            if (!foundUsername) {
+              statusMsg.style.color = "#d93025";
+              statusMsg.textContent = "No username found for that email!";
+              return;
+            }
+
+            statusMsg.style.color = "#188038";
+            statusMsg.textContent = "Your username is: " + foundUsername;
+          }
 
         } else {
           let loginEmail = usernameOrEmail;
