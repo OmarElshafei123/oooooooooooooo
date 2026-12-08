@@ -18,16 +18,20 @@
       background: #f0f2f5;
       padding: 1rem;
     }
-    .login-card {
+    .login-card,
+    .dashboard-card {
       background: #ffffff;
-      padding: 2rem;
-      border-radius: 12px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      padding: 1.75rem;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
       width: 100%;
-      max-width: 380px;
+      max-width: 480px;
       display: flex;
       flex-direction: column;
       gap: 0.9rem;
+    }
+    .dashboard-card {
+      display: none;
     }
     h1 {
       margin: 0 0 0.5rem;
@@ -35,14 +39,19 @@
       text-align: center;
       color: #1c1e21;
     }
+    h3 {
+      margin: 0.25rem 0 0;
+      font-size: 1rem;
+      color: #1c1e21;
+    }
     input,
     textarea,
     select {
       width: 100%;
-      padding: 0.75rem;
+      padding: 0.72rem;
       border: 1px solid #ccd0d5;
       border-radius: 8px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       background: #ffffff;
     }
     input:focus,
@@ -53,7 +62,7 @@
     }
     textarea {
       resize: vertical;
-      min-height: 75px;
+      min-height: 68px;
     }
     .extra-section {
       display: none;
@@ -65,24 +74,89 @@
       font-size: 0.85rem;
       font-weight: 600;
       color: #606770;
-      margin: 0.25rem 0 -0.25rem;
+      margin: 0.2rem 0 -0.2rem;
+    }
+    .pref-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+      color: #1c1e21;
+    }
+    .pref-row input[type="color"] {
+      width: 48px;
+      height: 36px;
+      padding: 2px;
+      cursor: pointer;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      color: #1c1e21;
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+      cursor: pointer;
     }
     .btn-primary {
-      padding: 0.75rem;
+      padding: 0.72rem;
       background: #1877f2;
       color: #ffffff;
       border: none;
       border-radius: 8px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 600;
       cursor: pointer;
     }
     .btn-primary:hover {
-      background: #166fe5;
+      filter: brightness(0.93);
+    }
+    .btn-secondary {
+      padding: 0.68rem;
+      background: #e4e6eb;
+      color: #1c1e21;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-secondary:hover {
+      background: #d8dadf;
+    }
+    .btn-danger-sm {
+      padding: 0.25rem 0.55rem;
+      background: #fee8e6;
+      color: #c5221f;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-danger-sm:hover {
+      background: #fad2cf;
+    }
+    .btn-like {
+      padding: 0.25rem 0.6rem;
+      background: #eef3ff;
+      color: #1877f2;
+      border: 1px solid #d0dfff;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-like:hover {
+      background: #dce8ff;
     }
     .status-msg {
       margin: 0;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       text-align: center;
       word-break: break-word;
@@ -111,16 +185,287 @@
     .divider {
       border: none;
       border-top: 1px solid #dadde1;
-      margin: 0.25rem 0;
+      margin: 0.2rem 0;
+    }
+
+    /* Dashboard Header & Tabs */
+    .dash-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .dash-user-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .avatar-circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #1877f2;
+      color: #ffffff;
+      font-size: 1.3rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+    .dash-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .dash-title-group h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: #1c1e21;
+    }
+    .role-badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: #1877f2;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .tab-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.35rem;
+      background: #f0f2f5;
+      padding: 0.3rem;
+      border-radius: 10px;
+    }
+    .tab-btn {
+      padding: 0.5rem 0.25rem;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: #606770;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #ffffff;
+      color: #1c1e21;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .tab-panel.active {
+      display: flex;
+    }
+
+    /* Cards, Banners & Lists */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+    .stat-tile {
+      background: #f7f8fa;
+      border: 1px solid #e4e6eb;
+      border-radius: 9px;
+      padding: 0.6rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #1c1e21;
+      display: block;
+    }
+    .stat-label {
+      font-size: 0.74rem;
+      color: #606770;
+      font-weight: 600;
+    }
+    .info-box {
+      background: #f7f8fa;
+      border: 1px solid #e4e6eb;
+      border-radius: 10px;
+      padding: 0.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.88rem;
+      color: #1c1e21;
+    }
+    .info-box p {
+      margin: 0;
+    }
+    .announcement-banner {
+      background: #fff8e6;
+      border: 1px solid #f5c242;
+      border-left: 4px solid #e09b00;
+      border-radius: 8px;
+      padding: 0.7rem 0.85rem;
+      font-size: 0.88rem;
+      color: #1c1e21;
+      transition: transform 0.2s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+    .announcement-banner.flash {
+      background: #ffefb3;
+      box-shadow: 0 0 0 3px rgba(224, 155, 0, 0.25);
+      transform: scale(1.01);
+    }
+    .announcement-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.2rem;
+    }
+    .announcement-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #9a6700;
+      margin: 0;
+    }
+    .live-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #188038;
+      background: #e6f4ea;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+    }
+    .creator-studio {
+      display: none;
+      flex-direction: column;
+      gap: 0.6rem;
+      background: #f4f7ff;
+      border: 1px solid #c6d8ff;
+      border-radius: 10px;
+      padding: 0.85rem;
+    }
+    .feed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      max-height: 260px;
+      overflow-y: auto;
+    }
+    .feed-item {
+      background: #f7f8fa;
+      border: 1px solid #e4e6eb;
+      border-radius: 8px;
+      padding: 0.65rem 0.75rem;
+      font-size: 0.88rem;
+    }
+    .feed-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.3rem;
+    }
+    .feed-author {
+      font-weight: 700;
+      color: #1c1e21;
+    }
+    .feed-body {
+      margin: 0;
+      color: #1c1e21;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .feed-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.45rem;
+    }
+
+    /* Poll Styles */
+    .poll-box {
+      background: #f7f8fa;
+      border: 1px solid #e4e6eb;
+      border-radius: 10px;
+      padding: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .poll-option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid #ccd0d5;
+      border-radius: 8px;
+      background: #ffffff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .poll-option-btn:hover {
+      border-color: #1877f2;
+      background: #f4f8ff;
+    }
+    .member-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      background: #f7f8fa;
+      border: 1px solid #e4e6eb;
+      border-radius: 8px;
+      padding: 0.6rem 0.75rem;
+    }
+    .member-left {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .mini-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .member-meta {
+      display: flex;
+      flex-direction: column;
+    }
+    .member-name {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #1c1e21;
+    }
+    .member-bio {
+      font-size: 0.78rem;
+      color: #606770;
     }
   </style>
 </head>
 <body>
   <main class="login-wrapper">
+    <!-- AUTH FORM -->
     <form id="auth-form" class="login-card">
       <h1 id="form-title">Log in to Your App</h1>
 
-      <!-- Recovery Mode Selector (Visible only in Forgot mode) -->
       <div id="recovery-wrapper" style="display: none;">
         <select id="recovery-type">
           <option value="password">Reset Password (via Email or Username)</option>
@@ -138,12 +483,35 @@
         <input id="password" type="password" placeholder="Password" required />
       </div>
 
-      <!-- Additional Information Section (Visible on Sign Up) -->
+      <!-- Remember Me (Visible on Login) -->
+      <div id="remember-wrapper">
+        <label class="checkbox-row" for="remember-me">
+          <input id="remember-me" type="checkbox" checked />
+          <span>Remember me on this device</span>
+        </label>
+      </div>
+
       <div id="extra-info-wrapper" class="extra-section">
         <p class="section-label">Additional Information (Optional)</p>
         <input id="full-name" type="text" placeholder="Full Name" />
         <input id="phone" type="tel" placeholder="Phone Number" />
         <textarea id="bio" placeholder="Tell us a little about yourself..."></textarea>
+
+        <p class="section-label">Preferences</p>
+        <select id="role-select">
+          <option value="member">Account Type: Member</option>
+          <option value="tester">Account Type: Beta Tester</option>
+        </select>
+
+        <label class="pref-row" for="accent-color">
+          <span>Favorite Accent Color</span>
+          <input id="accent-color" type="color" value="#1877f2" />
+        </label>
+
+        <label class="checkbox-row" for="accept-rules">
+          <input id="accept-rules" type="checkbox" />
+          <span>I agree to the practice app rules</span>
+        </label>
       </div>
 
       <button type="submit" id="submit-btn" class="btn-primary">Log In</button>
@@ -161,15 +529,131 @@
         <button type="button" id="toggle-btn" class="link-btn">Sign Up</button>
       </p>
     </form>
+
+    <!-- MULTI-TAB DASHBOARD HUB -->
+    <section id="dashboard-card" class="dashboard-card">
+      <div class="dash-header">
+        <div class="dash-user-left">
+          <div id="dash-avatar" class="avatar-circle">U</div>
+          <div class="dash-title-group">
+            <h2 id="dash-greeting">Welcome!</h2>
+            <span id="dash-role-badge" class="role-badge">Member</span>
+          </div>
+        </div>
+        <button type="button" id="logout-btn" class="btn-secondary">Log Out</button>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="tab-bar">
+        <button type="button" class="tab-btn active" data-tab="overview">Overview</button>
+        <button type="button" class="tab-btn" data-tab="wall">Wall</button>
+        <button type="button" class="tab-btn" data-tab="polls">Polls</button>
+        <button type="button" class="tab-btn" data-tab="members">Friends</button>
+      </nav>
+
+      <!-- TAB 1: OVERVIEW & CREATOR STUDIO -->
+      <div id="tab-overview" class="tab-panel active">
+        <div class="stats-grid">
+          <div class="stat-tile">
+            <span id="stat-members" class="stat-num">0</span>
+            <span class="stat-label">Members</span>
+          </div>
+          <div class="stat-tile">
+            <span id="stat-posts" class="stat-num">0</span>
+            <span class="stat-label">Wall Posts</span>
+          </div>
+          <div class="stat-tile">
+            <span id="stat-votes" class="stat-num">0</span>
+            <span class="stat-label">Poll Votes</span>
+          </div>
+        </div>
+
+        <div id="announcement-banner" class="announcement-banner">
+          <div class="announcement-header">
+            <p class="announcement-title">Creator Announcement</p>
+            <span class="live-pill">● LIVE</span>
+          </div>
+          <p id="announcement-text" class="feed-body">No announcements posted yet.</p>
+        </div>
+
+        <!-- CREATOR-ONLY STUDIO -->
+        <div id="creator-studio" class="creator-studio">
+          <h3>Creator Studio (Owner Only)</h3>
+          <input id="announcement-input" type="text" placeholder="Update announcement banner..." />
+          <button type="button" id="publish-announcement-btn" class="btn-primary">Publish Announcement</button>
+        </div>
+
+        <div class="info-box">
+          <p><strong>Username:</strong> <span id="dash-username"></span></p>
+          <p><strong>Email:</strong> <span id="dash-email"></span></p>
+          <p><strong>Phone:</strong> <span id="dash-phone"></span></p>
+        </div>
+
+        <p class="section-label">Your Bio (Edit & Save)</p>
+        <textarea id="dash-bio-input" placeholder="Write something about yourself..."></textarea>
+        <button type="button" id="save-bio-btn" class="btn-primary">Save Bio</button>
+      </div>
+
+      <!-- TAB 2: COMMUNITY WALL -->
+      <div id="tab-wall" class="tab-panel">
+        <div class="announcement-header">
+          <span class="section-label">Community Wall</span>
+          <span class="live-pill">● LIVE</span>
+        </div>
+        <textarea id="post-input" placeholder="Share a note or challenge on the wall..."></textarea>
+        <button type="button" id="post-btn" class="btn-primary">Post to Wall</button>
+        <div id="feed-list" class="feed-list"></div>
+      </div>
+
+      <!-- TAB 3: LIVE POLLS -->
+      <div id="tab-polls" class="tab-panel">
+        <!-- Creator-Only Poll Builder -->
+        <div id="creator-poll-builder" class="creator-studio">
+          <h3>Create Live Poll (Owner Only)</h3>
+          <input id="poll-question-input" type="text" placeholder="Poll question (e.g., Next challenge?)" />
+          <input id="poll-opt1-input" type="text" placeholder="Option 1" />
+          <input id="poll-opt2-input" type="text" placeholder="Option 2" />
+          <input id="poll-opt3-input" type="text" placeholder="Option 3 (optional)" />
+          <button type="button" id="create-poll-btn" class="btn-primary">Launch Poll</button>
+        </div>
+
+        <div id="active-poll-box" class="poll-box">
+          <strong id="poll-question-display">No active poll yet.</strong>
+          <div id="poll-options-container"></div>
+        </div>
+      </div>
+
+      <!-- TAB 4: FRIENDS / MEMBERS DIRECTORY -->
+      <div id="tab-members" class="tab-panel">
+        <p class="section-label">Registered Members</p>
+        <div id="members-list" class="feed-list"></div>
+      </div>
+
+      <p id="dash-status-msg" class="status-msg"></p>
+    </section>
   </main>
 
   <script>
     const API_KEY = "AIzaSyCeNbEahYZPIYIx2T_r5dmZUE7gJcBvQtc";
     const FIRESTORE_BASE = atob("aHR0cHM6Ly9maXJlc3RvcmUuZ29vZ2xlYXBpcy5jb20vdjEvcHJvamVjdHMvZmFrZS13ZWJzaXRlLTYyMDI3L2RhdGFiYXNlcy8oZGVmYXVsdCkvZG9jdW1lbnRz");
     const AUTH_BASE = atob("aHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vdjE=");
+    const TOKEN_REFRESH_URL = atob("aHR0cHM6Ly9zZWN1cmV0b2tlbi5nb29nbGVhcGlzLmNvbS92MS90b2tlbg==");
 
-    // Modes: "login" | "signup" | "forgot"
+    const STORAGE_SESSION_KEY = "practice_app_remembered_session_v1";
+    const STORAGE_IDENTIFIER_KEY = "practice_app_remembered_identifier_v1";
+    const LIVE_POLL_INTERVAL_MS = 4000;
+
+    // Creator owner credentials
+    const CREATOR_USERNAME = "omar elshafei";
+    const CREATOR_EMAIL = "omar.elshafeiali@gmail.com";
+
     let mode = "login";
+    let currentSession = null;
+    let liveSyncTimer = null;
+    let lastAnnouncementText = null;
+    let lastWallSignature = "";
+    let isSyncingLive = false;
+    let isWallMutating = false;
 
     const authForm = document.getElementById("auth-form");
     const formTitle = document.getElementById("form-title");
@@ -180,17 +664,650 @@
     const emailInput = document.getElementById("email");
     const passwordWrapper = document.getElementById("password-wrapper");
     const passwordInput = document.getElementById("password");
+    const rememberWrapper = document.getElementById("remember-wrapper");
+    const rememberMeInput = document.getElementById("remember-me");
 
     const extraInfoWrapper = document.getElementById("extra-info-wrapper");
     const fullNameInput = document.getElementById("full-name");
     const phoneInput = document.getElementById("phone");
     const bioInput = document.getElementById("bio");
+    const roleSelect = document.getElementById("role-select");
+    const accentColorInput = document.getElementById("accent-color");
+    const acceptRulesInput = document.getElementById("accept-rules");
 
     const submitBtn = document.getElementById("submit-btn");
     const forgotBtn = document.getElementById("forgot-btn");
     const toggleText = document.getElementById("toggle-text");
     const toggleBtn = document.getElementById("toggle-btn");
     const statusMsg = document.getElementById("status-msg");
+
+    const dashboardCard = document.getElementById("dashboard-card");
+    const dashAvatar = document.getElementById("dash-avatar");
+    const dashGreeting = document.getElementById("dash-greeting");
+    const dashRoleBadge = document.getElementById("dash-role-badge");
+    const statMembers = document.getElementById("stat-members");
+    const statPosts = document.getElementById("stat-posts");
+    const statVotes = document.getElementById("stat-votes");
+    const announcementBanner = document.getElementById("announcement-banner");
+    const announcementText = document.getElementById("announcement-text");
+    const creatorStudio = document.getElementById("creator-studio");
+    const announcementInput = document.getElementById("announcement-input");
+    const publishAnnouncementBtn = document.getElementById("publish-announcement-btn");
+    const dashUsername = document.getElementById("dash-username");
+    const dashEmail = document.getElementById("dash-email");
+    const dashPhone = document.getElementById("dash-phone");
+    const dashBioInput = document.getElementById("dash-bio-input");
+    const saveBioBtn = document.getElementById("save-bio-btn");
+    const postInput = document.getElementById("post-input");
+    const postBtn = document.getElementById("post-btn");
+    const feedList = document.getElementById("feed-list");
+    const creatorPollBuilder = document.getElementById("creator-poll-builder");
+    const pollQuestionInput = document.getElementById("poll-question-input");
+    const pollOpt1Input = document.getElementById("poll-opt1-input");
+    const pollOpt2Input = document.getElementById("poll-opt2-input");
+    const pollOpt3Input = document.getElementById("poll-opt3-input");
+    const createPollBtn = document.getElementById("create-poll-btn");
+    const pollQuestionDisplay = document.getElementById("poll-question-display");
+    const pollOptionsContainer = document.getElementById("poll-options-container");
+    const membersList = document.getElementById("members-list");
+    const dashStatusMsg = document.getElementById("dash-status-msg");
+    const logoutBtn = document.getElementById("logout-btn");
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        const target = document.getElementById("tab-" + btn.dataset.tab);
+        if (target) target.classList.add("active");
+        dashStatusMsg.textContent = "";
+      });
+    });
+
+    function saveRememberedSession(sessionPayload, identifier) {
+      if (identifier) {
+        localStorage.setItem(STORAGE_IDENTIFIER_KEY, identifier);
+      }
+      if (rememberMeInput.checked && sessionPayload && sessionPayload.refreshToken) {
+        localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify({
+          refreshToken: sessionPayload.refreshToken,
+          username: sessionPayload.username || "",
+          email: sessionPayload.email || ""
+        }));
+      } else {
+        localStorage.removeItem(STORAGE_SESSION_KEY);
+      }
+    }
+
+    function clearRememberedSession() {
+      localStorage.removeItem(STORAGE_SESSION_KEY);
+    }
+
+    async function refreshIdToken(refreshToken) {
+      const res = await fetch(`${TOKEN_REFRESH_URL}?key=${API_KEY}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          grant_type: "refresh_token",
+          refresh_token: refreshToken
+        })
+      });
+      if (!res.ok) {
+        throw new Error("Saved session expired");
+      }
+      const data = await res.json();
+      return {
+        idToken: data.id_token,
+        refreshToken: data.refresh_token || refreshToken,
+        email: data.email || ""
+      };
+    }
+
+    function isOwnerAccount(username, email) {
+      const u = (username || "").trim().toLowerCase();
+      const e = (email || "").trim().toLowerCase();
+      const ownerU = (CREATOR_USERNAME || "").trim().toLowerCase();
+      const ownerE = (CREATOR_EMAIL || "").trim().toLowerCase();
+      return (ownerU && u === ownerU) || (ownerE && e === ownerE);
+    }
+
+    function setDashStatus(msg, isError = false) {
+      dashStatusMsg.style.color = isError ? "#d93025" : "#188038";
+      dashStatusMsg.textContent = msg;
+    }
+
+    function flashAnnouncementBanner() {
+      announcementBanner.classList.remove("flash");
+      void announcementBanner.offsetWidth;
+      announcementBanner.classList.add("flash");
+      setTimeout(() => announcementBanner.classList.remove("flash"), 1200);
+    }
+
+    async function loadAnnouncement({ animateOnChange = false } = {}) {
+      try {
+        const res = await fetch(FIRESTORE_BASE + "/announcements/latest");
+        if (!res.ok) return;
+        const data = await res.json();
+        const text = data.fields && data.fields.text ? data.fields.text.stringValue : "";
+        const nextText = text || "No announcements posted yet.";
+
+        if (lastAnnouncementText !== null && lastAnnouncementText !== nextText) {
+          announcementText.textContent = nextText;
+          if (animateOnChange) flashAnnouncementBanner();
+        } else {
+          announcementText.textContent = nextText;
+        }
+        lastAnnouncementText = nextText;
+      } catch (_) {}
+    }
+
+    function renderWallItems(docs) {
+      feedList.innerHTML = "";
+
+      if (docs.length === 0) {
+        feedList.innerHTML = `<div class="feed-item"><p class="feed-body">No wall posts yet. Be the first to post!</p></div>`;
+        return;
+      }
+
+      for (const doc of docs) {
+        const f = doc.fields || {};
+        const author = f.author ? f.author.stringValue : "user";
+        const authorRole = f.authorRole ? f.authorRole.stringValue : "member";
+        const text = f.text ? f.text.stringValue : "";
+        const likes = f.likes ? Number(f.likes.integerValue || 0) : 0;
+        const docId = doc.name.split("/").pop();
+
+        const item = document.createElement("div");
+        item.className = "feed-item";
+
+        const header = document.createElement("div");
+        header.className = "feed-item-header";
+
+        const authorSpan = document.createElement("span");
+        authorSpan.className = "feed-author";
+        authorSpan.textContent = `${author} (${authorRole})`;
+        header.appendChild(authorSpan);
+
+        if (currentSession && currentSession.isCreator) {
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-danger-sm";
+          delBtn.textContent = "Delete";
+          delBtn.addEventListener("click", () => deleteWallPost(docId));
+          header.appendChild(delBtn);
+        }
+
+        const bodyP = document.createElement("p");
+        bodyP.className = "feed-body";
+        bodyP.textContent = text;
+
+        const actions = document.createElement("div");
+        actions.className = "feed-actions";
+
+        const likeBtn = document.createElement("button");
+        likeBtn.type = "button";
+        likeBtn.className = "btn-like";
+        likeBtn.textContent = `❤️ ${likes}`;
+        likeBtn.addEventListener("click", () => likeWallPost(docId, likes));
+
+        actions.appendChild(likeBtn);
+        item.appendChild(header);
+        item.appendChild(bodyP);
+        item.appendChild(actions);
+        feedList.appendChild(item);
+      }
+    }
+
+    async function loadWallPosts({ forceRender = false } = {}) {
+      try {
+        const res = await fetch(FIRESTORE_BASE + "/posts?pageSize=25");
+        if (!res.ok) return;
+        const data = await res.json();
+        const docs = (data.documents || []).slice().sort((a, b) => {
+          const ta = a.fields && a.fields.createdAt ? Number(a.fields.createdAt.integerValue || 0) : 0;
+          const tb = b.fields && b.fields.createdAt ? Number(b.fields.createdAt.integerValue || 0) : 0;
+          return tb - ta;
+        });
+
+        statPosts.textContent = String(docs.length);
+
+        const signature = docs
+          .map(doc => {
+            const f = doc.fields || {};
+            const id = doc.name.split("/").pop();
+            const likes = f.likes ? Number(f.likes.integerValue || 0) : 0;
+            const text = f.text ? f.text.stringValue : "";
+            return `${id}:${likes}:${text}`;
+          })
+          .join("|");
+
+        const userIsTypingDraft =
+          document.activeElement === postInput && postInput.value.trim().length > 0;
+
+        if (!forceRender && signature === lastWallSignature) {
+          return;
+        }
+        if (!forceRender && (isWallMutating || userIsTypingDraft)) {
+          return;
+        }
+
+        lastWallSignature = signature;
+        renderWallItems(docs);
+      } catch (_) {}
+    }
+
+    async function likeWallPost(docId, currentLikes) {
+      if (!currentSession || isWallMutating) return;
+      isWallMutating = true;
+      try {
+        const res = await fetch(
+          FIRESTORE_BASE + "/posts/" + encodeURIComponent(docId) + "?updateMask.fieldPaths=likes",
+          {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer " + currentSession.idToken
+            },
+            body: JSON.stringify({
+              fields: {
+                likes: { integerValue: String(currentLikes + 1) }
+              }
+            })
+          }
+        );
+        if (!res.ok) throw new Error("Could not like post");
+        await loadWallPosts({ forceRender: true });
+      } catch (err) {
+        setDashStatus(err.message, true);
+      } finally {
+        isWallMutating = false;
+      }
+    }
+
+    async function deleteWallPost(docId) {
+      if (!currentSession || !currentSession.isCreator || isWallMutating) return;
+      isWallMutating = true;
+      try {
+        const res = await fetch(FIRESTORE_BASE + "/posts/" + encodeURIComponent(docId), {
+          method: "DELETE",
+          headers: { "Authorization": "Bearer " + currentSession.idToken }
+        });
+        if (!res.ok) throw new Error("Failed to delete post");
+        setDashStatus("Post deleted.");
+        await loadWallPosts({ forceRender: true });
+      } catch (err) {
+        setDashStatus(err.message, true);
+      } finally {
+        isWallMutating = false;
+      }
+    }
+
+    async function loadMembersDirectory() {
+      membersList.innerHTML = "";
+      try {
+        const res = await fetch(FIRESTORE_BASE + "/usernames?pageSize=50");
+        if (!res.ok) return;
+        const data = await res.json();
+        const docs = data.documents || [];
+        statMembers.textContent = String(docs.length);
+
+        if (docs.length === 0) {
+          membersList.innerHTML = `<div class="feed-item"><p class="feed-body">No members found.</p></div>`;
+          return;
+        }
+
+        for (const doc of docs) {
+          const profile = parseFirestoreDoc(doc);
+          const effectiveRole = isOwnerAccount(profile.username, profile.email)
+            ? "creator"
+            : (profile.role === "tester" ? "tester" : "member");
+          const color = profile.accentColor || "#1877f2";
+          const display = profile.fullName || profile.username || "User";
+
+          const row = document.createElement("div");
+          row.className = "member-row";
+
+          const left = document.createElement("div");
+          left.className = "member-left";
+
+          const avatar = document.createElement("div");
+          avatar.className = "mini-avatar";
+          avatar.style.background = color;
+          avatar.textContent = display.charAt(0);
+
+          const meta = document.createElement("div");
+          meta.className = "member-meta";
+
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "member-name";
+          nameSpan.textContent = `${display} (@${profile.username})`;
+
+          const bioSpan = document.createElement("span");
+          bioSpan.className = "member-bio";
+          bioSpan.textContent = profile.bio || "No bio yet.";
+
+          meta.appendChild(nameSpan);
+          meta.appendChild(bioSpan);
+          left.appendChild(avatar);
+          left.appendChild(meta);
+
+          const badge = document.createElement("span");
+          badge.className = "role-badge";
+          badge.style.background = color;
+          badge.textContent = effectiveRole;
+
+          row.appendChild(left);
+          row.appendChild(badge);
+          membersList.appendChild(row);
+        }
+      } catch (_) {}
+    }
+
+    async function loadActivePoll() {
+      pollOptionsContainer.innerHTML = "";
+      try {
+        const res = await fetch(FIRESTORE_BASE + "/polls/current");
+        if (!res.ok) {
+          pollQuestionDisplay.textContent = "No active poll yet.";
+          statVotes.textContent = "0";
+          return;
+        }
+        const data = await res.json();
+        const f = data.fields || {};
+        const question = f.question ? f.question.stringValue : "";
+        if (!question) {
+          pollQuestionDisplay.textContent = "No active poll yet.";
+          return;
+        }
+
+        pollQuestionDisplay.textContent = question;
+        const options = [];
+        for (let i = 1; i <= 3; i++) {
+          const label = f["opt" + i] ? f["opt" + i].stringValue : "";
+          const count = f["votes" + i] ? Number(f["votes" + i].integerValue || 0) : 0;
+          if (label) options.push({ index: i, label, count });
+        }
+
+        const totalVotes = options.reduce((sum, o) => sum + o.count, 0);
+        statVotes.textContent = String(totalVotes);
+
+        for (const opt of options) {
+          const pct = totalVotes > 0 ? Math.round((opt.count / totalVotes) * 100) : 0;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "poll-option-btn";
+          btn.innerHTML = `<span>${opt.label}</span><span>${opt.count} (${pct}%)</span>`;
+          btn.addEventListener("click", () => voteOnPoll(opt.index, opt.count));
+          pollOptionsContainer.appendChild(btn);
+        }
+      } catch (_) {}
+    }
+
+    async function voteOnPoll(optionIndex, currentVotes) {
+      if (!currentSession) return;
+      const fieldName = "votes" + optionIndex;
+      try {
+        const res = await fetch(
+          FIRESTORE_BASE + "/polls/current?updateMask.fieldPaths=" + fieldName,
+          {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer " + currentSession.idToken
+            },
+            body: JSON.stringify({
+              fields: {
+                [fieldName]: { integerValue: String(currentVotes + 1) }
+              }
+            })
+          }
+        );
+        if (!res.ok) throw new Error("Failed to submit vote");
+        setDashStatus("Vote recorded!");
+        await loadActivePoll();
+      } catch (err) {
+        setDashStatus(err.message, true);
+      }
+    }
+
+    createPollBtn.addEventListener("click", async () => {
+      if (!currentSession || !currentSession.isCreator) return;
+      const question = pollQuestionInput.value.trim();
+      const opt1 = pollOpt1Input.value.trim();
+      const opt2 = pollOpt2Input.value.trim();
+      const opt3 = pollOpt3Input.value.trim();
+
+      if (!question || !opt1 || !opt2) {
+        setDashStatus("Enter a question and at least 2 options.", true);
+        return;
+      }
+
+      try {
+        const res = await fetch(FIRESTORE_BASE + "/polls/current", {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + currentSession.idToken
+          },
+          body: JSON.stringify({
+            fields: {
+              question: { stringValue: question },
+              opt1: { stringValue: opt1 },
+              votes1: { integerValue: "0" },
+              opt2: { stringValue: opt2 },
+              votes2: { integerValue: "0" },
+              opt3: { stringValue: opt3 },
+              votes3: { integerValue: "0" }
+            }
+          })
+        });
+        if (!res.ok) throw new Error("Failed to launch poll");
+        pollQuestionInput.value = "";
+        pollOpt1Input.value = "";
+        pollOpt2Input.value = "";
+        pollOpt3Input.value = "";
+        setDashStatus("New poll launched!");
+        await loadActivePoll();
+      } catch (err) {
+        setDashStatus(err.message, true);
+      }
+    });
+
+    publishAnnouncementBtn.addEventListener("click", async () => {
+      if (!currentSession || !currentSession.isCreator) return;
+      const text = announcementInput.value.trim();
+      if (!text) return;
+
+      try {
+        const res = await fetch(
+          FIRESTORE_BASE + "/announcements/latest?updateMask.fieldPaths=text&updateMask.fieldPaths=updatedBy",
+          {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": "Bearer " + currentSession.idToken
+            },
+            body: JSON.stringify({
+              fields: {
+                text: { stringValue: text },
+                updatedBy: { stringValue: currentSession.username }
+              }
+            })
+          }
+        );
+        if (!res.ok) throw new Error("Failed to publish announcement");
+        announcementInput.value = "";
+        setDashStatus("Announcement published live!");
+        await loadAnnouncement({ animateOnChange: true });
+      } catch (err) {
+        setDashStatus(err.message, true);
+      }
+    });
+
+    postBtn.addEventListener("click", async () => {
+      if (!currentSession || isWallMutating) return;
+      const text = postInput.value.trim();
+      if (!text) return;
+
+      isWallMutating = true;
+      try {
+        const res = await fetch(FIRESTORE_BASE + "/posts", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + currentSession.idToken
+          },
+          body: JSON.stringify({
+            fields: {
+              author: { stringValue: currentSession.username || "user" },
+              authorRole: { stringValue: currentSession.role },
+              text: { stringValue: text },
+              likes: { integerValue: "0" },
+              createdAt: { integerValue: String(Date.now()) }
+            }
+          })
+        });
+        if (!res.ok) throw new Error("Failed to publish wall post");
+        postInput.value = "";
+        setDashStatus("Posted to wall live!");
+        await loadWallPosts({ forceRender: true });
+      } catch (err) {
+        setDashStatus(err.message, true);
+      } finally {
+        isWallMutating = false;
+      }
+    });
+
+    async function syncLiveData({ animateAnnouncement = true } = {}) {
+      if (!currentSession || document.hidden || isSyncingLive) return;
+      isSyncingLive = true;
+      try {
+        await Promise.all([
+          loadAnnouncement({ animateOnChange: animateAnnouncement }),
+          loadWallPosts({ forceRender: false })
+        ]);
+      } finally {
+        isSyncingLive = false;
+      }
+    }
+
+    function startLiveSync() {
+      stopLiveSync();
+      liveSyncTimer = setInterval(() => {
+        syncLiveData({ animateAnnouncement: true });
+      }, LIVE_POLL_INTERVAL_MS);
+    }
+
+    function stopLiveSync() {
+      if (liveSyncTimer !== null) {
+        clearInterval(liveSyncTimer);
+        liveSyncTimer = null;
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && currentSession) {
+        syncLiveData({ animateAnnouncement: true });
+      }
+    });
+
+    async function openDashboard(userProfile, idToken) {
+      const creator = isOwnerAccount(userProfile.username, userProfile.email);
+      const effectiveRole = creator ? "creator" : (userProfile.role === "tester" ? "tester" : "member");
+
+      currentSession = {
+        ...userProfile,
+        role: effectiveRole,
+        isCreator: creator,
+        idToken
+      };
+      lastAnnouncementText = null;
+      lastWallSignature = "";
+
+      const displayName = userProfile.fullName || userProfile.username || "User";
+      const color = userProfile.accentColor || "#1877f2";
+
+      dashAvatar.textContent = displayName.charAt(0);
+      dashAvatar.style.background = color;
+      dashRoleBadge.textContent = effectiveRole;
+      dashRoleBadge.style.background = color;
+      saveBioBtn.style.background = color;
+      postBtn.style.background = color;
+      publishAnnouncementBtn.style.background = color;
+      createPollBtn.style.background = color;
+
+      creatorStudio.style.display = creator ? "flex" : "none";
+      creatorPollBuilder.style.display = creator ? "flex" : "none";
+
+      dashGreeting.textContent = "Welcome, " + displayName + "!";
+      dashUsername.textContent = userProfile.username || "—";
+      dashEmail.textContent = userProfile.email || "—";
+      dashPhone.textContent = userProfile.phone || "Not provided";
+      dashBioInput.value = userProfile.bio || "";
+      dashStatusMsg.textContent = "";
+
+      authForm.style.display = "none";
+      dashboardCard.style.display = "flex";
+
+      await Promise.all([
+        loadAnnouncement({ animateOnChange: false }),
+        loadWallPosts({ forceRender: true }),
+        loadActivePoll(),
+        loadMembersDirectory()
+      ]);
+
+      startLiveSync();
+    }
+
+    logoutBtn.addEventListener("click", () => {
+      stopLiveSync();
+      currentSession = null;
+      lastAnnouncementText = null;
+      lastWallSignature = "";
+      clearRememberedSession();
+      dashboardCard.style.display = "none";
+      authForm.style.display = "flex";
+      passwordInput.value = "";
+      mode = "login";
+      updateFormUI();
+      statusMsg.style.color = "#1c1e21";
+      statusMsg.textContent = "You have been logged out.";
+    });
+
+    saveBioBtn.addEventListener("click", async () => {
+      if (!currentSession || !currentSession.username) return;
+      const newBio = dashBioInput.value.trim();
+      const url =
+        FIRESTORE_BASE +
+        "/usernames/" +
+        encodeURIComponent(currentSession.username) +
+        "?updateMask.fieldPaths=bio";
+
+      try {
+        const res = await fetch(url, {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + currentSession.idToken
+          },
+          body: JSON.stringify({
+            fields: {
+              bio: { stringValue: newBio }
+            }
+          })
+        });
+        if (!res.ok) {
+          const err = await res.json();
+          throw new Error(err.error ? err.error.message : "Could not update bio");
+        }
+        currentSession.bio = newBio;
+        setDashStatus("Bio updated!");
+        await loadMembersDirectory();
+      } catch (err) {
+        setDashStatus(err.message, true);
+      }
+    });
 
     function updateFormUI() {
       statusMsg.textContent = "";
@@ -204,7 +1321,9 @@
         emailInput.required = true;
         passwordWrapper.style.display = "block";
         passwordInput.required = true;
+        rememberWrapper.style.display = "none";
         extraInfoWrapper.style.display = "flex";
+        acceptRulesInput.required = true;
         submitBtn.textContent = "Sign Up";
         forgotBtn.style.display = "none";
         toggleText.textContent = "Already have an account?";
@@ -216,7 +1335,9 @@
         emailInput.required = false;
         passwordWrapper.style.display = "none";
         passwordInput.required = false;
+        rememberWrapper.style.display = "none";
         extraInfoWrapper.style.display = "none";
+        acceptRulesInput.required = false;
         forgotBtn.style.display = "none";
         toggleText.textContent = "Remembered your details?";
         toggleBtn.textContent = "Back to Log In";
@@ -239,7 +1360,9 @@
         emailInput.required = false;
         passwordWrapper.style.display = "block";
         passwordInput.required = true;
+        rememberWrapper.style.display = "block";
         extraInfoWrapper.style.display = "none";
+        acceptRulesInput.required = false;
         submitBtn.textContent = "Log In";
         forgotBtn.style.display = "inline";
         toggleText.textContent = "Don't have an account?";
@@ -262,7 +1385,25 @@
       updateFormUI();
     });
 
+    function parseFirestoreDoc(doc) {
+      const f = doc.fields || {};
+      return {
+        username: doc.name ? doc.name.split("/").pop() : "",
+        email: f.email ? f.email.stringValue : "",
+        uid: f.uid ? f.uid.stringValue : "",
+        fullName: f.fullName ? f.fullName.stringValue : "",
+        phone: f.phone ? f.phone.stringValue : "",
+        bio: f.bio ? f.bio.stringValue : "",
+        role: f.role ? f.role.stringValue : "member",
+        accentColor: f.accentColor ? f.accentColor.stringValue : "#1877f2"
+      };
+    }
+
     async function saveUsernameToFirestore(username, email, uid, idToken, extraInfo) {
+      const safeRole = isOwnerAccount(username, email)
+        ? "creator"
+        : (extraInfo.role === "tester" ? "tester" : "member");
+
       const url = FIRESTORE_BASE + "/usernames?documentId=" + encodeURIComponent(username);
       const res = await fetch(url, {
         method: "POST",
@@ -276,7 +1417,10 @@
             uid: { stringValue: uid },
             fullName: { stringValue: extraInfo.fullName },
             phone: { stringValue: extraInfo.phone },
-            bio: { stringValue: extraInfo.bio }
+            bio: { stringValue: extraInfo.bio },
+            role: { stringValue: safeRole },
+            accentColor: { stringValue: extraInfo.accentColor },
+            acceptedRules: { booleanValue: extraInfo.acceptedRules }
           }
         })
       });
@@ -286,16 +1430,16 @@
       }
     }
 
-    async function getEmailFromUsername(username) {
+    async function getUserProfileByUsername(username) {
       const url = FIRESTORE_BASE + "/usernames/" + encodeURIComponent(username);
       const res = await fetch(url);
       if (res.status === 404) return null;
       if (!res.ok) throw new Error("Could not look up username");
       const data = await res.json();
-      return data.fields && data.fields.email ? data.fields.email.stringValue : null;
+      return parseFirestoreDoc(data);
     }
 
-    async function getUsernameFromEmail(email) {
+    async function getUserProfileByEmail(email) {
       const res = await fetch(FIRESTORE_BASE + ":runQuery", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -317,7 +1461,7 @@
       const results = await res.json();
       const match = results.find(item => item.document);
       if (!match) return null;
-      return match.document.name.split("/").pop();
+      return parseFirestoreDoc(match.document);
     }
 
     authForm.addEventListener("submit", async (e) => {
@@ -335,11 +1479,14 @@
           const extraInfo = {
             fullName: fullNameInput.value.trim(),
             phone: phoneInput.value.trim(),
-            bio: bioInput.value.trim()
+            bio: bioInput.value.trim(),
+            role: roleSelect.value,
+            accentColor: accentColorInput.value,
+            acceptedRules: acceptRulesInput.checked
           };
 
-          const existingEmail = await getEmailFromUsername(username);
-          if (existingEmail) {
+          const existingProfile = await getUserProfileByUsername(username);
+          if (existingProfile) {
             statusMsg.style.color = "#d93025";
             statusMsg.textContent = "That username is already taken!";
             return;
@@ -363,21 +1510,34 @@
 
           await saveUsernameToFirestore(username, email, signUpData.localId, signUpData.idToken, extraInfo);
 
-          statusMsg.style.color = "#188038";
-          statusMsg.textContent = "Account created! Welcome, " + (extraInfo.fullName || username);
+          saveRememberedSession({
+            refreshToken: signUpData.refreshToken,
+            username,
+            email
+          }, username);
+
+          await openDashboard(
+            {
+              username,
+              email,
+              uid: signUpData.localId,
+              ...extraInfo
+            },
+            signUpData.idToken
+          );
 
         } else if (mode === "forgot") {
           if (recoveryType.value === "password") {
             let targetEmail = usernameOrEmail;
 
             if (!usernameOrEmail.includes("@")) {
-              const foundEmail = await getEmailFromUsername(usernameOrEmail.toLowerCase());
-              if (!foundEmail) {
+              const foundProfile = await getUserProfileByUsername(usernameOrEmail.toLowerCase());
+              if (!foundProfile || !foundProfile.email) {
                 statusMsg.style.color = "#d93025";
                 statusMsg.textContent = "No account found with that username!";
                 return;
               }
-              targetEmail = foundEmail;
+              targetEmail = foundProfile.email;
             }
 
             const resetRes = await fetch(AUTH_BASE + "/accounts:sendOobCode?key=" + API_KEY, {
@@ -397,28 +1557,31 @@
             statusMsg.textContent = "Password reset link sent to " + targetEmail + " (check spam if not in inbox).";
 
           } else {
-            const foundUsername = await getUsernameFromEmail(usernameOrEmail);
-            if (!foundUsername) {
+            const foundProfile = await getUserProfileByEmail(usernameOrEmail);
+            if (!foundProfile) {
               statusMsg.style.color = "#d93025";
               statusMsg.textContent = "No username found for that email!";
               return;
             }
 
             statusMsg.style.color = "#188038";
-            statusMsg.textContent = "Your username is: " + foundUsername;
+            statusMsg.textContent = "Your username is: " + foundProfile.username;
           }
 
         } else {
+          let userProfile = null;
           let loginEmail = usernameOrEmail;
 
           if (!usernameOrEmail.includes("@")) {
-            const foundEmail = await getEmailFromUsername(usernameOrEmail.toLowerCase());
-            if (!foundEmail) {
+            userProfile = await getUserProfileByUsername(usernameOrEmail.toLowerCase());
+            if (!userProfile || !userProfile.email) {
               statusMsg.style.color = "#d93025";
               statusMsg.textContent = "Username not found!";
               return;
             }
-            loginEmail = foundEmail;
+            loginEmail = userProfile.email;
+          } else {
+            userProfile = await getUserProfileByEmail(usernameOrEmail);
           }
 
           const signInRes = await fetch(AUTH_BASE + "/accounts:signInWithPassword?key=" + API_KEY, {
@@ -431,14 +1594,73 @@
             throw new Error(signInData.error ? signInData.error.message : "Login failed");
           }
 
-          statusMsg.style.color = "#188038";
-          statusMsg.textContent = "Success! Logged in as: " + (signInData.displayName || loginEmail);
+          const resolvedProfile = userProfile || {
+            username: signInData.displayName || loginEmail.split("@")[0],
+            email: loginEmail,
+            role: "member",
+            accentColor: "#1877f2"
+          };
+
+          saveRememberedSession({
+            refreshToken: signInData.refreshToken,
+            username: resolvedProfile.username,
+            email: loginEmail
+          }, usernameOrEmail);
+
+          await openDashboard(resolvedProfile, signInData.idToken);
         }
       } catch (error) {
         statusMsg.style.color = "#d93025";
         statusMsg.textContent = "Error: " + error.message;
       }
     });
+
+    // Restore saved identifier and auto-login if "Remember me" session exists
+    (async function initRememberedSession() {
+      const savedIdentifier = localStorage.getItem(STORAGE_IDENTIFIER_KEY);
+      if (savedIdentifier && !usernameInput.value) {
+        usernameInput.value = savedIdentifier;
+      }
+
+      const rawSession = localStorage.getItem(STORAGE_SESSION_KEY);
+      if (!rawSession) return;
+
+      try {
+        const parsed = JSON.parse(rawSession);
+        if (!parsed || !parsed.refreshToken) return;
+
+        statusMsg.style.color = "#1c1e21";
+        statusMsg.textContent = "Restoring remembered session...";
+
+        const refreshed = await refreshIdToken(parsed.refreshToken);
+        localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify({
+          refreshToken: refreshed.refreshToken,
+          username: parsed.username || "",
+          email: parsed.email || refreshed.email || ""
+        }));
+
+        let profile = null;
+        if (parsed.username) {
+          profile = await getUserProfileByUsername(parsed.username.toLowerCase());
+        }
+        if (!profile && (parsed.email || refreshed.email)) {
+          profile = await getUserProfileByEmail(parsed.email || refreshed.email);
+        }
+
+        await openDashboard(
+          profile || {
+            username: parsed.username || (refreshed.email || "user").split("@")[0],
+            email: parsed.email || refreshed.email || "",
+            role: "member",
+            accentColor: "#1877f2"
+          },
+          refreshed.idToken
+        );
+      } catch (_) {
+        clearRememberedSession();
+        statusMsg.textContent = "";
+      }
+    })();
   </script>
 </body>
 </html>
